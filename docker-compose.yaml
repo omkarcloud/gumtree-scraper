@@ -1,0 +1,11 @@
+services:
+  gumtree-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: it works on your own connection. Gumtree UK pauses an address for about
+      # 10 minutes after 5 searches, so for steady searching set a rotating datacenter proxy:
+      # - GUMTREE_PROXY=http://user:pass@host:port
